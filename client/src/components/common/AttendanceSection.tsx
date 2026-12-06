@@ -29,11 +29,11 @@ import { generateUpiIntentUri, getAppSpecificUpiLinks } from '../../utils/upiUti
 import { generatePaymentReceiptPDF } from '../../utils/receiptGenerator';
 import { GooglePayLogo, PhonePeLogo, PaytmLogo } from './PaymentBrandIcons';
 
-// Helper to get Monday of current week
-function getMonday(d: Date) {
+// Helper to get Sunday of current week
+function getSunday(d: Date) {
   const date = new Date(d);
   const day = date.getDay();
-  const diff = date.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is sunday
+  const diff = date.getDate() - day;
   return new Date(date.setDate(diff));
 }
 
@@ -53,7 +53,7 @@ export const AttendanceSection: React.FC = () => {
     cleanDuplicateData,
   } = useAppData();
 
-  const [currentMonday, setCurrentMonday] = useState<Date>(() => getMonday(new Date()));
+  const [currentSunday, setCurrentSunday] = useState<Date>(() => getSunday(new Date()));
   const [selectedDateStr, setSelectedDateStr] = useState<string>(() => formatDateISO(new Date()));
   const [activeTab, setActiveTab] = useState<'daily' | 'weekly'>('daily');
 
@@ -97,8 +97,8 @@ export const AttendanceSection: React.FC = () => {
   // Compute 7 days for the current week with attendance counts
   const weekDays = useMemo(() => {
     return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(currentMonday);
-      d.setDate(currentMonday.getDate() + i);
+      const d = new Date(currentSunday);
+      d.setDate(currentSunday.getDate() + i);
       const iso = formatDateISO(d);
       const isToday = iso === formatDateISO(new Date());
       const dayName = d.toLocaleDateString('en-IN', { weekday: 'short' });
@@ -122,22 +122,22 @@ export const AttendanceSection: React.FC = () => {
         absentCount,
       };
     });
-  }, [currentMonday, attendance]);
+  }, [currentSunday, attendance]);
 
   const weekStartDate = weekDays[0].iso;
   const weekEndDate = weekDays[6].iso;
 
   const handlePrevWeek = () => {
-    const prev = new Date(currentMonday);
-    prev.setDate(currentMonday.getDate() - 7);
-    setCurrentMonday(prev);
+    const prev = new Date(currentSunday);
+    prev.setDate(currentSunday.getDate() - 7);
+    setCurrentSunday(prev);
     setSelectedDateStr(formatDateISO(prev));
   };
 
   const handleNextWeek = () => {
-    const next = new Date(currentMonday);
-    next.setDate(currentMonday.getDate() + 7);
-    setCurrentMonday(next);
+    const next = new Date(currentSunday);
+    next.setDate(currentSunday.getDate() + 7);
+    setCurrentSunday(next);
     setSelectedDateStr(formatDateISO(next));
   };
 
@@ -332,7 +332,7 @@ export const AttendanceSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Week Days Tabs (Monday - Sunday) */}
+      {/* Week Days Tabs (Sunday - Saturday) */}
       <div className="grid grid-cols-7 gap-1 sm:gap-2">
         {weekDays.map((d) => {
           const isSelected = selectedDateStr === d.iso;

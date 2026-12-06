@@ -38,15 +38,15 @@ export const ShiftCalendar: React.FC = () => {
     const baseDate = new Date();
     baseDate.setDate(baseDate.getDate() + currentWeekOffset * 7);
 
-    // Get Monday of current week
+    // Get Sunday of current week
     const day = baseDate.getDay();
-    const diff = baseDate.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is sunday
-    const monday = new Date(baseDate.setDate(diff));
+    const diff = baseDate.getDate() - day;
+    const sunday = new Date(baseDate.setDate(diff));
 
     const days = [];
     for (let i = 0; i < 7; i++) {
-      const d = new Date(monday);
-      d.setDate(monday.getDate() + i);
+      const d = new Date(sunday);
+      d.setDate(sunday.getDate() + i);
       days.push(d.toISOString().split('T')[0]);
     }
     return days;
