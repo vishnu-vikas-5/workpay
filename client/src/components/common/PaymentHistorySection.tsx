@@ -85,21 +85,21 @@ export const PaymentHistorySection: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#DED6C1] rounded-3xl border border-[#CFC6B1] shadow-[0_12px_32px_rgba(183,176,158,0.3)] p-3.5 sm:p-6 space-y-4 sm:space-y-5 text-[#302C25]">
+    <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E0D3] shadow-[0_12px_32px_rgba(183,176,158,0.3)] p-3.5 sm:p-6 space-y-4 sm:space-y-5 text-[#1C1A17]">
       {/* Header and stats */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#CFC6B1]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E6E0D3]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#EBE2CC] text-[#302C25] flex items-center justify-center font-bold border border-[#CFC6B1]">
-            <History className="w-5 h-5 text-[#302C25]" />
+          <div className="w-10 h-10 rounded-2xl bg-[#F5F2EB] text-[#1C1A17] flex items-center justify-center font-bold border border-[#E6E0D3]">
+            <History className="w-5 h-5 text-[#1C1A17]" />
           </div>
           <div>
-            <h3 className="text-lg font-black text-[#302C25] tracking-tight flex items-center gap-2">
+            <h3 className="text-lg font-black text-[#1C1A17] tracking-tight flex items-center gap-2">
               <span>Payment History & Transaction Records</span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300">
                 {transactions.length} records
               </span>
             </h3>
-            <p className="text-xs text-[#635B4E]">
+            <p className="text-xs text-[#6B6457]">
               Complete audit record of shift and overtime disbursements paid via UPI
             </p>
           </div>
@@ -110,7 +110,7 @@ export const PaymentHistorySection: React.FC = () => {
           {filtered.length > 0 && (
             <button
               onClick={handleExportCSV}
-              className="px-3.5 py-2 bg-[#EBE2CC] hover:bg-[#CFC6B1] text-[#302C25] border border-[#CFC6B1] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+              className="px-3.5 py-2 bg-[#F5F2EB] hover:bg-[#E6E0D3] text-[#1C1A17] border border-[#E6E0D3] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -121,40 +121,40 @@ export const PaymentHistorySection: React.FC = () => {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 bg-[#EBE2CC] rounded-2xl border border-[#CFC6B1]">
-          <span className="text-[11px] font-bold text-[#635B4E] uppercase tracking-wider">Total Paid Out</span>
+        <div className="p-3.5 bg-[#F5F2EB] rounded-2xl border border-[#E6E0D3]">
+          <span className="text-[11px] font-bold text-[#6B6457] uppercase tracking-wider">Total Paid Out</span>
           <p className="text-xl font-black text-emerald-800 mt-0.5">{formatINR(stats.totalAmount)}</p>
-          <span className="text-[10px] text-[#736B5C]">All settled disbursements</span>
+          <span className="text-[10px] text-[#8A8273]">All settled disbursements</span>
         </div>
 
-        <div className="p-3.5 bg-[#EBE2CC] rounded-2xl border border-[#CFC6B1]">
-          <span className="text-[11px] font-bold text-[#635B4E] uppercase tracking-wider">Total Payments</span>
-          <p className="text-xl font-black text-[#302C25] mt-0.5">{stats.totalCount}</p>
-          <span className="text-[10px] text-[#736B5C]">Recorded payouts</span>
+        <div className="p-3.5 bg-[#F5F2EB] rounded-2xl border border-[#E6E0D3]">
+          <span className="text-[11px] font-bold text-[#6B6457] uppercase tracking-wider">Total Payments</span>
+          <p className="text-xl font-black text-[#1C1A17] mt-0.5">{stats.totalCount}</p>
+          <span className="text-[10px] text-[#8A8273]">Recorded payouts</span>
         </div>
 
-        <div className="p-3.5 bg-[#EBE2CC] rounded-2xl border border-[#CFC6B1]">
-          <span className="text-[11px] font-bold text-[#635B4E] uppercase tracking-wider">Total Shifts Paid</span>
-          <p className="text-xl font-black text-[#302C25] mt-0.5">{stats.totalShifts}</p>
-          <span className="text-[10px] text-[#736B5C]">8-hour shifts</span>
+        <div className="p-3.5 bg-[#F5F2EB] rounded-2xl border border-[#E6E0D3]">
+          <span className="text-[11px] font-bold text-[#6B6457] uppercase tracking-wider">Total Shifts Paid</span>
+          <p className="text-xl font-black text-[#1C1A17] mt-0.5">{stats.totalShifts}</p>
+          <span className="text-[10px] text-[#8A8273]">8-hour shifts</span>
         </div>
 
-        <div className="p-3.5 bg-[#EBE2CC] rounded-2xl border border-[#CFC6B1]">
-          <span className="text-[11px] font-bold text-[#635B4E] uppercase tracking-wider">Overtime Paid</span>
+        <div className="p-3.5 bg-[#F5F2EB] rounded-2xl border border-[#E6E0D3]">
+          <span className="text-[11px] font-bold text-[#6B6457] uppercase tracking-wider">Overtime Paid</span>
           <p className="text-xl font-black text-amber-800 mt-0.5">{stats.totalOT} hrs</p>
-          <span className="text-[10px] text-[#736B5C]">Rate ÷ 8 per hour</span>
+          <span className="text-[10px] text-[#8A8273]">Rate ÷ 8 per hour</span>
         </div>
       </div>
 
       {/* Search Input */}
       <div className="relative">
-        <Search className="w-4 h-4 text-[#736B5C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <Search className="w-4 h-4 text-[#8A8273] absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           placeholder="Search by worker name, phone, UPI ID, or UTR..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 bg-[#EBE2CC] border border-[#CFC6B1] rounded-xl text-xs font-semibold text-[#302C25] placeholder-[#736B5C] focus:outline-none focus:ring-2 focus:ring-[#B7B09E] focus:border-[#B7B09E]"
+          className="w-full pl-10 pr-4 py-2.5 bg-[#F5F2EB] border border-[#E6E0D3] rounded-xl text-xs font-semibold text-[#1C1A17] placeholder-[#8A8273] focus:outline-none focus:ring-2 focus:ring-[#D4BF8F] focus:border-[#D4BF8F]"
         />
       </div>
 
@@ -174,25 +174,25 @@ export const PaymentHistorySection: React.FC = () => {
             {filtered.map((tx) => (
               <div
                 key={tx.id}
-                className="p-3.5 bg-[#EBE2CC] rounded-2xl border border-[#CFC6B1] space-y-2.5"
+                className="p-3.5 bg-[#F5F2EB] rounded-2xl border border-[#E6E0D3] space-y-2.5"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#302C25] text-[#FAF6EE] font-bold flex items-center justify-center text-xs">
+                    <div className="w-8 h-8 rounded-xl bg-[#1C1A17] text-[#FBF8F1] font-bold flex items-center justify-center text-xs">
                       {tx.employeeName?.slice(0, 2).toUpperCase() || 'WP'}
                     </div>
                     <div>
-                      <p className="font-bold text-[#302C25] text-xs">{tx.employeeName}</p>
-                      <p className="text-[10px] text-[#635B4E]">{formatDateTime(tx.initiatedAt)}</p>
+                      <p className="font-bold text-[#1C1A17] text-xs">{tx.employeeName}</p>
+                      <p className="text-[10px] text-[#6B6457]">{formatDateTime(tx.initiatedAt)}</p>
                     </div>
                   </div>
-                  <span className="font-black text-[#302C25] text-sm">
+                  <span className="font-black text-[#1C1A17] text-sm">
                     {formatINR(tx.amount, true)}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[#CFC6B1] text-[11px]">
-                  <span className="font-mono text-[#302C25] font-semibold bg-[#DED6C1] px-2 py-0.5 rounded border border-[#CFC6B1]">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[#E6E0D3] text-[11px]">
+                  <span className="font-mono text-[#1C1A17] font-semibold bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E6E0D3]">
                     {tx.destination?.upiId}
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
@@ -252,14 +252,14 @@ export const PaymentHistorySection: React.FC = () => {
                       : '1 Shift + Overtime');
 
                   return (
-                    <tr key={tx.id} className="hover:bg-[#EBE2CC] transition-colors">
+                    <tr key={tx.id} className="hover:bg-[#F5F2EB] transition-colors">
                       <td className="py-3.5 px-3.5 whitespace-nowrap text-sand-700 font-medium">
                         {formatDateTime(tx.initiatedAt)}
                       </td>
 
                       <td className="py-3.5 px-3.5">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-sand-900 text-[#FAF6EE] font-bold flex items-center justify-center text-[11px]">
+                          <div className="w-7 h-7 rounded-lg bg-sand-900 text-[#FBF8F1] font-bold flex items-center justify-center text-[11px]">
                             {tx.employeeName?.slice(0, 2).toUpperCase() || 'WP'}
                           </div>
                           <div>

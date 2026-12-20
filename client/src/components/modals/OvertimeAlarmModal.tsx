@@ -42,6 +42,7 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
   const [now, setNow] = useState<number>(Date.now());
   const [toastNotice, setToastNotice] = useState<string | null>(null);
   const [hasOverlayPermission, setHasOverlayPermission] = useState<boolean | null>(null);
+  const [alarmsReliable, setAlarmsReliable] = useState<boolean | null>(null);
 
   useEffect(() => {
     if (defaultEmployeeId) {
@@ -56,6 +57,7 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
     setAlarms(alarmService.getActiveAlarms());
     setShiftSettings(alarmService.getShiftAlarmSettings());
     alarmService.checkOverlayPermission().then(setHasOverlayPermission).catch(() => {});
+    alarmService.checkAlarmReliability().then((r) => setAlarmsReliable(r.ok)).catch(() => {});
 
     const interval = setInterval(() => {
       setNow(Date.now());
@@ -143,49 +145,79 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg bg-[#DED6C1] rounded-3xl shadow-2xl border border-[#CFC6B1] p-4 sm:p-6 animate-in fade-in zoom-in-95 max-h-[92vh] overflow-y-auto space-y-5 text-[#302C25]"
+        className="relative w-full max-w-lg bg-[#FFFFFF] rounded-3xl shadow-2xl border border-[#E6E0D3] p-4 sm:p-6 animate-in fade-in zoom-in-95 max-h-[92vh] overflow-y-auto space-y-5 text-[#1C1A17]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#CFC6B1]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E6E0D3]">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#EBE2CC] text-[#302C25] border border-[#CFC6B1] flex items-center justify-center">
-              <Clock className="w-5 h-5 text-[#302C25]" />
+            <div className="w-10 h-10 rounded-2xl bg-[#F5F2EB] text-[#1C1A17] border border-[#E6E0D3] flex items-center justify-center">
+              <Clock className="w-5 h-5 text-[#1C1A17]" />
             </div>
             <div>
-              <h3 className="text-base font-black text-[#302C25] flex items-center gap-2">
+              <h3 className="text-base font-black text-[#1C1A17] flex items-center gap-2">
                 <span>Shift & Overtime Alarm</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                   Live Audible
                 </span>
               </h3>
-              <p className="text-[11px] text-[#635B4E]">
+              <p className="text-[11px] text-[#6B6457]">
                 Audible alarm alerts you to mark attendance & OT on time
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#635B4E] hover:text-[#302C25] hover:bg-[#EBE2CC] transition-colors"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#6B6457] hover:text-[#1C1A17] hover:bg-[#F5F2EB] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Test Audio Button */}
-        <div className="flex items-center justify-between p-2.5 rounded-2xl bg-[#EBE2CC] border border-[#CFC6B1] text-xs">
-          <div className="flex items-center gap-2 text-[#302C25]">
+        <div className="flex items-center justify-between p-2.5 rounded-2xl bg-[#F5F2EB] border border-[#E6E0D3] text-xs">
+          <div className="flex items-center gap-2 text-[#1C1A17]">
             <Volume2 className="w-4 h-4 text-amber-700" />
             <span className="font-bold">Alarm Speaker Test</span>
           </div>
           <button
             type="button"
             onClick={handleTestSound}
-            className="px-3 py-1 bg-[#DED6C1] hover:bg-[#CFC6B1] border border-[#B7B09E] rounded-xl text-[#302C25] font-bold text-[11px] flex items-center gap-1.5 transition-all shadow-2xs"
+            className="px-3 py-1 bg-[#FFFFFF] hover:bg-[#E6E0D3] border border-[#D4BF8F] rounded-xl text-[#1C1A17] font-bold text-[11px] flex items-center gap-1.5 transition-all shadow-2xs"
           >
-            <Play className="w-3 h-3 fill-[#302C25] text-[#302C25]" />
+            <Play className="w-3 h-3 fill-[#1C1A17] text-[#1C1A17]" />
             <span>Test Sound</span>
           </button>
         </div>
+
+        {/* Reliable Alarm Delivery Banner (exact alarms + battery optimisation) */}
+        {alarmsReliable === false && (
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs">
+            <div className="flex items-start gap-2 text-rose-900 pr-2">
+              <Sparkles className="w-4 h-4 text-rose-600 mt-0.5 shrink-0" />
+              <div>
+                <p className="font-bold text-[11px]">Alarms may skip some days</p>
+                <p className="text-[10px] text-rose-800">
+                  Your phone&rsquo;s battery saver can stop WorkPay alarms. Tap Fix and choose
+                  &ldquo;Allow&rdquo; / &ldquo;Don&rsquo;t optimise&rdquo;.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                await alarmService.fixAlarmReliability();
+                setTimeout(async () => {
+                  const r = await alarmService.checkAlarmReliability();
+                  setAlarmsReliable(r.ok);
+                  if (r.ok) alarmService.rearmAllAlarms().catch(() => {});
+                }, 2000);
+              }}
+              className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-[11px] whitespace-nowrap shadow-xs"
+            >
+              Fix
+            </button>
+          </div>
+        )}
 
         {/* Auto-Open App on Alarm Permission Banner */}
         {hasOverlayPermission === false && (
@@ -223,11 +255,11 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
         )}
 
         {/* 1. DAILY SHIFT END ALARM (DEFAULT 5:30 PM) */}
-        <div className="bg-[#EBE2CC] p-4 rounded-2xl border border-[#CFC6B1] space-y-3">
+        <div className="bg-[#F5F2EB] p-4 rounded-2xl border border-[#E6E0D3] space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#302C25]" />
-              <span className="text-xs font-bold text-[#302C25] uppercase tracking-wider">
+              <Calendar className="w-4 h-4 text-[#1C1A17]" />
+              <span className="text-xs font-bold text-[#1C1A17] uppercase tracking-wider">
                 1. Daily Shift End Alarm
               </span>
             </div>
@@ -241,11 +273,11 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
                 }
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-[#CFC6B1] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#B7B09E] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-600"></div>
+              <div className="w-9 h-5 bg-[#E6E0D3] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#D4BF8F] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-600"></div>
             </label>
           </div>
 
-          <p className="text-[11px] text-[#635B4E]">
+          <p className="text-[11px] text-[#6B6457]">
             Rings every day to alert you to mark worker shift attendance at end of day.
           </p>
 
@@ -258,16 +290,16 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
                   onChange={(e) =>
                     setShiftSettings((prev) => ({ ...prev, shiftEndTime: e.target.value }))
                   }
-                  className="w-full px-3 py-2 bg-[#DED6C1] border border-[#CFC6B1] rounded-xl text-xs font-bold text-[#302C25] shadow-2xs focus:ring-2 focus:ring-[#B7B09E]"
+                  className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E6E0D3] rounded-xl text-xs font-bold text-[#1C1A17] shadow-2xs focus:ring-2 focus:ring-[#D4BF8F]"
                   required
                 />
               </div>
-              <span className="text-xs font-bold text-[#302C25] bg-[#DED6C1] px-2.5 py-2 rounded-xl border border-[#CFC6B1] shadow-2xs">
+              <span className="text-xs font-bold text-[#1C1A17] bg-[#FFFFFF] px-2.5 py-2 rounded-xl border border-[#E6E0D3] shadow-2xs">
                 {format12Hour(shiftSettings.shiftEndTime)}
               </span>
               <button
                 type="submit"
-                className="px-3.5 py-2 bg-[#302C25] hover:bg-[#1B1915] text-[#FAF6EE] text-xs font-bold rounded-xl transition-all shadow-xs border border-[#1B1915]"
+                className="px-3.5 py-2 bg-[#1C1A17] hover:bg-[#0D0C0A] text-[#FBF8F1] text-xs font-bold rounded-xl transition-all shadow-xs border border-[#0D0C0A]"
               >
                 Set Daily
               </button>
@@ -295,7 +327,7 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
             <select
               value={selectedEmployeeId}
               onChange={(e) => setSelectedEmployeeId(e.target.value)}
-              className="w-full px-3 py-2.5 bg-[#EBE2CC] border border-[#CFC6B1] rounded-xl text-xs font-semibold text-[#302C25] focus:ring-2 focus:ring-[#B7B09E]"
+              className="w-full px-3 py-2.5 bg-[#F5F2EB] border border-[#E6E0D3] rounded-xl text-xs font-semibold text-[#1C1A17] focus:ring-2 focus:ring-[#D4BF8F]"
             >
               {employees.map((emp) => (
                 <option key={emp.id} value={emp.id}>
@@ -307,7 +339,7 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
 
           {/* Choose OT Duration (+1 Hour, etc.) */}
           <div className="space-y-2">
-            <label className="block text-[11px] font-bold text-[#635B4E]">
+            <label className="block text-[11px] font-bold text-[#6B6457]">
               Select Overtime Duration to Add:
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -326,7 +358,7 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
                     className={`py-2 px-3 rounded-xl text-xs font-bold transition-all border text-center ${
                       isSelected
                         ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
-                        : 'bg-[#EBE2CC] hover:bg-[#CFC6B1] text-[#302C25] border-[#CFC6B1]'
+                        : 'bg-[#F5F2EB] hover:bg-[#E6E0D3] text-[#1C1A17] border-[#E6E0D3]'
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -340,8 +372,8 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
           </div>
 
           {/* Timing Mode: Extend from 5:30 PM vs From Now */}
-          <div className="p-3 bg-[#EBE2CC] rounded-2xl border border-[#CFC6B1] space-y-2">
-            <label className="block text-[11px] font-bold text-[#302C25]">
+          <div className="p-3 bg-[#F5F2EB] rounded-2xl border border-[#E6E0D3] space-y-2">
+            <label className="block text-[11px] font-bold text-[#1C1A17]">
               Alarm Schedule Timing:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -350,12 +382,12 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
                 onClick={() => setTimingMode('from_shift_end')}
                 className={`p-2.5 rounded-xl border text-left transition-all ${
                   timingMode === 'from_shift_end'
-                    ? 'bg-[#DED6C1] border-[#B7B09E] text-[#302C25] shadow-2xs font-bold'
-                    : 'bg-[#EBE2CC] border-[#CFC6B1] text-[#635B4E]'
+                    ? 'bg-[#FFFFFF] border-[#D4BF8F] text-[#1C1A17] shadow-2xs font-bold'
+                    : 'bg-[#F5F2EB] border-[#E6E0D3] text-[#6B6457]'
                 }`}
               >
                 <span className="block font-bold">Extend Shift End ({format12Hour(shiftSettings.shiftEndTime)})</span>
-                <span className="text-[10px] text-[#635B4E] block mt-0.5">
+                <span className="text-[10px] text-[#6B6457] block mt-0.5">
                   Rings at <strong className="text-amber-800">{projectedOtTime}</strong> ({otHours}h OT)
                 </span>
               </button>
@@ -365,12 +397,12 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
                 onClick={() => setTimingMode('from_now')}
                 className={`p-2.5 rounded-xl border text-left transition-all ${
                   timingMode === 'from_now'
-                    ? 'bg-[#DED6C1] border-[#B7B09E] text-[#302C25] shadow-2xs font-bold'
-                    : 'bg-[#EBE2CC] border-[#CFC6B1] text-[#635B4E]'
+                    ? 'bg-[#FFFFFF] border-[#D4BF8F] text-[#1C1A17] shadow-2xs font-bold'
+                    : 'bg-[#F5F2EB] border-[#E6E0D3] text-[#6B6457]'
                 }`}
               >
                 <span className="block font-bold">Countdown from Now</span>
-                <span className="text-[10px] text-[#635B4E] block mt-0.5">
+                <span className="text-[10px] text-[#6B6457] block mt-0.5">
                   Rings after <strong className="text-amber-800">{otHours} hour(s)</strong> from now
                 </span>
               </button>
@@ -396,7 +428,7 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
           </h4>
 
           {alarms.filter((a) => a.status === 'running' || a.status === 'ringing').length === 0 ? (
-            <div className="p-3.5 rounded-2xl bg-[#F5EFE3] border border-sand-300 text-center text-xs text-sand-500">
+            <div className="p-3.5 rounded-2xl bg-[#FAF8F3] border border-sand-300 text-center text-xs text-sand-500">
               No active overtime alarms running. Choose a worker and duration above to start an alarm.
             </div>
           ) : (
@@ -424,7 +456,7 @@ export const OvertimeAlarmModal: React.FC<OvertimeAlarmModalProps> = ({
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-xs truncate">{alarm.employeeName}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#FAF6EE] border border-amber-300 shrink-0">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#FBF8F1] border border-amber-300 shrink-0">
                             +{alarm.overtimeHours}h OT
                           </span>
                         </div>

@@ -41,18 +41,18 @@ const THEMES: Record<string, Record<string, string>> = {
     '--gn-muted': 'rgba(244, 244, 245, 0.62)'
   },
   light: {
-    '--gn-frame': 'rgba(222, 214, 193, 0.95)', // #DED6C1 warm sand frame
-    '--gn-frame-edge': 'rgba(183, 176, 158, 0.85)', // #B7B09E
-    '--gn-frame-highlight': 'rgba(235, 226, 204, 0.9)', // #EBE2CC
-    '--gn-frame-shadow': '0 20px 45px -15px rgba(48, 44, 37, 0.25), 0 6px 16px -6px rgba(48, 44, 37, 0.15)',
-    '--gn-ink': '#302C25',
-    '--gn-muted': 'rgba(48, 44, 37, 0.72)'
+    '--gn-frame': 'rgba(255, 255, 255, 0.92)', // #FFFFFF warm sand frame
+    '--gn-frame-edge': 'rgba(212, 191, 143, 0.55)', // #D4BF8F
+    '--gn-frame-highlight': 'rgba(255, 255, 255, 0.95)', // #F5F2EB
+    '--gn-frame-shadow': '0 20px 45px -15px rgba(28, 26, 23, 0.25), 0 6px 16px -6px rgba(28, 26, 23, 0.15)',
+    '--gn-ink': '#1C1A17',
+    '--gn-muted': 'rgba(28, 26, 23, 0.72)'
   }
 };
 
 const PILLS: Record<string, { color: string; hover: string; shadow: number }> = {
   dark: { color: '#f4f4f5', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
-  light: { color: '#302C25', hover: 'rgba(207, 198, 177, 0.35)', shadow: 0.25 }
+  light: { color: '#1C1A17', hover: 'rgba(230, 224, 211, 0.6)', shadow: 0.25 }
 };
 
 const SIZES: Record<string, string> = {

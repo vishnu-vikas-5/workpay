@@ -7,28 +7,28 @@
     <meta http-equiv="Expires" content="0" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='%23302C25'/><rect x='8' y='12' width='32' height='24' rx='4' fill='%23EBE2CC'/><rect x='8' y='18' width='32' height='5' fill='%23302C25'/><rect x='12' y='26' width='6' height='5' rx='1' fill='%23f59e0b'/><circle cx='34' cy='28' r='7' fill='%2310b981'/><path d='M35 24l-3 5h2.5l-1.5 4 4.5-5.5h-2.5z' fill='white'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#EBE2CC" />
+    <meta name="theme-color" content="#F5F2EB" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>WorkPay – Worker Shift, Overtime & Payroll Management</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
       html, body {
-        background-color: #EBE2CC !important;
-        color: #302C25;
+        background-color: #F5F2EB !important;
+        color: #1C1A17;
         margin: 0;
         padding: 0;
         min-height: 100%;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       }
       #root {
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-        background-color: #EBE2CC;
+        background-color: #F5F2EB;
       }
       .initial-splash {
         display: flex;
@@ -36,15 +36,15 @@
         align-items: center;
         justify-content: center;
         min-height: 100vh;
-        background-color: #EBE2CC;
-        color: #302C25;
+        background-color: #F5F2EB;
+        color: #1C1A17;
         gap: 16px;
       }
       .initial-icon {
         width: 56px;
         height: 56px;
         border-radius: 20px;
-        background: #302C25;
+        background: linear-gradient(145deg, #2A2620 0%, #0D0C0A 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -53,15 +53,15 @@
       .initial-icon svg {
         width: 28px;
         height: 28px;
-        stroke: #EBE2CC;
+        stroke: #E3C98F;
         fill: none;
         stroke-width: 2;
       }
       .initial-spin {
         width: 24px;
         height: 24px;
-        border: 2.5px solid #CFC6B1;
-        border-top-color: #302C25;
+        border: 2.5px solid #E6E0D3;
+        border-top-color: #1C1A17;
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
       }
@@ -70,7 +70,7 @@
       }
     </style>
   </head>
-  <body style="background-color: #EBE2CC; color: #302C25; margin: 0; min-height: 100vh;" class="bg-[#EBE2CC] text-[#302C25] font-sans antialiased">
+  <body style="background-color: #F5F2EB; color: #1C1A17; margin: 0; min-height: 100vh;" class="bg-[#F5F2EB] text-[#1C1A17] font-sans antialiased">
     <div id="root">
       <div class="initial-splash">
         <div class="initial-icon">
@@ -80,7 +80,7 @@
           </svg>
         </div>
         <div class="initial-spin"></div>
-        <div style="font-size: 13px; font-weight: 700; color: #302C25; letter-spacing: -0.2px;">WorkPay</div>
+        <div style="font-size: 13px; font-weight: 700; color: #1C1A17; letter-spacing: -0.2px;">WorkPay</div>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

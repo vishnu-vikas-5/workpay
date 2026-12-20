@@ -140,12 +140,12 @@ export const App: React.FC = () => {
   // 1. Initial Authentication Loading State
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#EBE2CC] text-[#302C25] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#F5F2EB] text-[#1C1A17] flex items-center justify-center p-4">
         <div className="text-center space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#302C25] flex items-center justify-center text-[#EBE2CC] mx-auto shadow-lg shadow-[#302C25]/20 animate-pulse border border-[#1B1915]">
+          <div className="w-12 h-12 rounded-2xl bg-[#1C1A17] flex items-center justify-center text-[#F5F2EB] mx-auto shadow-lg shadow-[#1C1A17]/20 animate-pulse border border-[#0D0C0A]">
             <CreditCard className="w-6 h-6" />
           </div>
-          <p className="text-xs font-bold text-[#453F35]">Connecting to WorkPay...</p>
+          <p className="text-xs font-bold text-[#3A3530]">Connecting to WorkPay...</p>
         </div>
       </div>
     );
@@ -194,29 +194,29 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#EBE2CC] text-[#302C25] flex flex-col font-sans pb-32 sm:pb-8 selection:bg-[#CFC6B1] selection:text-[#302C25] relative">
+    <div className="min-h-screen bg-[#F5F2EB] text-[#1C1A17] flex flex-col font-sans pb-32 sm:pb-8 selection:bg-[#E6E0D3] selection:text-[#1C1A17] relative">
       {/* Warm Ambient Background Gradients */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#DED6C1]/60 via-transparent to-transparent -z-10" />
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_85%_80%,_var(--tw-gradient-stops))] from-[#CFC6B1]/45 via-transparent to-transparent -z-10" />
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FFFFFF]/60 via-transparent to-transparent -z-10" />
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_85%_80%,_var(--tw-gradient-stops))] from-[#E6E0D3]/45 via-transparent to-transparent -z-10" />
 
       {/* Sleek Mobile-Optimized Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#DED6C1]/95 backdrop-blur-xl border-b border-[#CFC6B1] shadow-xs px-3 sm:px-6 py-2 sm:py-2.5 pt-safe">
+      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#E6E0D3] shadow-xs px-3 sm:px-6 py-2 sm:py-2.5 pt-safe">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo & Tagline */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#302C25] flex items-center justify-center text-[#EBE2CC] shadow-md shadow-[#302C25]/20 shrink-0 border border-[#1B1915]">
-              <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-[#EBE2CC]" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#1C1A17] flex items-center justify-center text-[#F5F2EB] shadow-md shadow-[#1C1A17]/20 shrink-0 border border-[#0D0C0A]">
+              <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-[#E3C98F]" />
             </div>
             <div className="shrink-0">
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="font-extrabold text-base sm:text-xl text-[#302C25] tracking-tight whitespace-nowrap">
+                <span className="font-display font-extrabold text-base sm:text-xl text-[#1C1A17] tracking-tight whitespace-nowrap">
                   WorkPay
                 </span>
-                <span className="hidden sm:inline-block text-[10px] font-bold bg-[#EBE2CC] text-[#302C25] px-2 py-0.5 rounded-full border border-[#CFC6B1] whitespace-nowrap">
+                <span className="hidden sm:inline-block text-[10px] font-bold tracking-[0.12em] bg-gradient-to-r from-[#F6EBD2] to-[#EAD7AC] text-[#6B5226] px-2 py-0.5 rounded-full border border-[#D4BF8F] whitespace-nowrap">
                   PAYROLL PRO
                 </span>
               </div>
-              <p className="text-[11px] text-[#635B4E] hidden xl:block whitespace-nowrap">
+              <p className="text-[11px] text-[#6B6457] hidden xl:block whitespace-nowrap">
                 Manage Shifts • Track Overtime • Pay Smarter
               </p>
             </div>
@@ -234,9 +234,9 @@ export const App: React.FC = () => {
               }}
               theme="light"
               size="sm"
-              color="#302C25"
-              activeTextColor="#FAF6EE"
-              colors={['#302C25', '#453E34', '#5C5346', '#1B1915']}
+              color="#1C1A17"
+              activeTextColor="#FBF8F1"
+              colors={['#1C1A17', '#3A3530', '#B08D4F', '#0D0C0A']}
               frame={true}
               particleCount={16}
               spread={54}
@@ -254,10 +254,10 @@ export const App: React.FC = () => {
             {!isCapacitorNative && (
               <button
                 onClick={handleGoToDownload}
-                className="hidden lg:flex px-2.5 py-1.5 text-xs font-bold text-[#302C25] bg-[#EBE2CC] hover:bg-[#CFC6B1] rounded-xl border border-[#CFC6B1] transition-all items-center gap-1.5 shadow-2xs whitespace-nowrap"
+                className="hidden lg:flex px-2.5 py-1.5 text-xs font-bold text-[#1C1A17] bg-[#F5F2EB] hover:bg-[#E6E0D3] rounded-xl border border-[#E6E0D3] transition-all items-center gap-1.5 shadow-2xs whitespace-nowrap"
                 title="Download Android APK"
               >
-                <Smartphone className="w-3.5 h-3.5 text-[#302C25]" />
+                <Smartphone className="w-3.5 h-3.5 text-[#1C1A17]" />
                 <span>Get APK</span>
               </button>
             )}
@@ -265,10 +265,10 @@ export const App: React.FC = () => {
             {/* Shift & OT Alarm Button (Hidden on Mobile, Available in Mobile Bottom Dock) */}
             <button
               onClick={() => setIsOvertimeAlarmOpen(true)}
-              className="hidden sm:flex px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-bold text-[#302C25] bg-[#EBE2CC] hover:bg-[#CFC6B1] rounded-xl border border-[#CFC6B1] transition-all items-center gap-1.5 shadow-2xs whitespace-nowrap"
+              className="hidden sm:flex px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-bold text-[#1C1A17] bg-[#F5F2EB] hover:bg-[#E6E0D3] rounded-xl border border-[#E6E0D3] transition-all items-center gap-1.5 shadow-2xs whitespace-nowrap"
               title="Set Daily Shift End Alarm or Overtime Alarm"
             >
-              <Bell className="w-3.5 h-3.5 text-[#736B5C] animate-bounce" />
+              <Bell className="w-3.5 h-3.5 text-[#8A8273] animate-bounce" />
               <span>Alarm</span>
             </button>
 
@@ -281,36 +281,36 @@ export const App: React.FC = () => {
                   ? 'bg-amber-100 text-amber-900 border border-amber-300 animate-pulse'
                   : syncNotice
                   ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                  : 'text-[#302C25] hover:text-[#1B1915] bg-[#EBE2CC] hover:bg-[#CFC6B1] border border-[#CFC6B1]'
+                  : 'text-[#1C1A17] hover:text-[#0D0C0A] bg-[#F5F2EB] hover:bg-[#E6E0D3] border border-[#E6E0D3]'
               }`}
               title="Sync phone and laptop records via cloud"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-amber-700' : syncNotice ? 'text-emerald-700' : 'text-[#736B5C]'}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-amber-700' : syncNotice ? 'text-emerald-700' : 'text-[#8A8273]'}`} />
               <span className="hidden sm:inline">{syncNotice || (isSyncing ? 'Syncing...' : 'Sync Cloud')}</span>
             </button>
 
             {/* Logged In User Profile & Sign Out Button */}
-            <div className="flex items-center gap-1.5 sm:gap-2 pl-2 pr-1.5 py-1 sm:py-1.5 bg-[#EBE2CC] hover:bg-[#CFC6B1]/70 rounded-xl border border-[#CFC6B1] shrink-0 shadow-2xs transition-colors">
+            <div className="flex items-center gap-1.5 sm:gap-2 pl-2 pr-1.5 py-1 sm:py-1.5 bg-[#F5F2EB] hover:bg-[#E6E0D3]/70 rounded-xl border border-[#E6E0D3] shrink-0 shadow-2xs transition-colors">
               {firebaseUser?.photoURL ? (
                 <img
                   src={firebaseUser.photoURL}
                   alt="avatar"
-                  className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#B7B09E] shrink-0"
+                  className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-[#D4BF8F] shrink-0"
                 />
               ) : (
-                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#302C25] text-[#EBE2CC] text-[10px] sm:text-xs font-bold flex items-center justify-center shrink-0">
+                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#1C1A17] text-[#F5F2EB] text-[10px] sm:text-xs font-bold flex items-center justify-center shrink-0">
                   {user?.name?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || 'U'}
                 </div>
               )}
               <span
-                className="text-xs font-bold text-[#302C25] max-w-[85px] sm:max-w-[120px] truncate"
+                className="text-xs font-bold text-[#1C1A17] max-w-[85px] sm:max-w-[120px] truncate"
                 title={user?.name || user?.email || 'Logged In User'}
               >
                 {user?.name || user?.email?.split('@')[0] || 'Account'}
               </span>
               <button
                 onClick={logout}
-                className="p-1 sm:p-1.5 text-[#635B4E] hover:text-rose-700 hover:bg-[#CFC6B1] rounded-lg transition-all flex items-center gap-1 shrink-0 border border-transparent hover:border-[#B7B09E]"
+                className="p-1 sm:p-1.5 text-[#6B6457] hover:text-rose-700 hover:bg-[#E6E0D3] rounded-lg transition-all flex items-center gap-1 shrink-0 border border-transparent hover:border-[#D4BF8F]"
                 title="Sign Out of WorkPay"
                 aria-label="Sign Out"
               >
@@ -350,11 +350,11 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#DED6C1] border-t border-[#CFC6B1] py-4 sm:py-6 px-4 text-center text-xs text-[#635B4E] mt-auto hidden sm:block">
+      <footer className="bg-[#FFFFFF] border-t border-[#E6E0D3] py-4 sm:py-6 px-4 text-center text-xs text-[#6B6457] mt-auto hidden sm:block">
         <p className="font-medium">
-          <span className="font-bold text-[#302C25]">WorkPay</span> – Worker Shift, Overtime & UPI Payout Platform
+          <span className="font-bold text-[#1C1A17]">WorkPay</span> – Worker Shift, Overtime & UPI Payout Platform
         </p>
-        <p className="text-[11px] text-[#736B5C] mt-0.5">
+        <p className="text-[11px] text-[#8A8273] mt-0.5">
           Standard 8-hour shift • Overtime calculated at (Shift Rate ÷ 8) per hour • Direct UPI Redirection & QR Settlement
         </p>
       </footer>
@@ -368,9 +368,9 @@ export const App: React.FC = () => {
             onChange={handleMobileNavChange}
             theme="light"
             size="mobile"
-            color="#302C25"
-            activeTextColor="#FAF6EE"
-            colors={['#302C25', '#453E34', '#5C5346', '#1B1915']}
+            color="#1C1A17"
+            activeTextColor="#FBF8F1"
+            colors={['#1C1A17', '#3A3530', '#B08D4F', '#0D0C0A']}
             frame={true}
             particleCount={16}
             spread={48}

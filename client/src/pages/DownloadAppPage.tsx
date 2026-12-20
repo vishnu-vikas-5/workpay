@@ -47,25 +47,25 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
   };
 
   return (
-    <div className="min-h-screen bg-[#EBE2CC] text-[#302C25] flex flex-col justify-between p-4 sm:p-8 font-sans selection:bg-[#CFC6B1] selection:text-[#302C25] relative overflow-x-hidden">
-      {/* Warm Ambient Background Gradients matching palette: #EBE2CC, #DED6C1, #CFC6B1 */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#DED6C1]/60 via-transparent to-transparent -z-10" />
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_80%,_var(--tw-gradient-stops))] from-[#CFC6B1]/40 via-transparent to-transparent -z-10" />
+    <div className="min-h-screen bg-[#F5F2EB] text-[#1C1A17] flex flex-col justify-between p-4 sm:p-8 font-sans selection:bg-[#E6E0D3] selection:text-[#1C1A17] relative overflow-x-hidden">
+      {/* Warm Ambient Background Gradients matching palette: #F5F2EB, #FFFFFF, #E6E0D3 */}
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#FFFFFF]/60 via-transparent to-transparent -z-10" />
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_80%_80%,_var(--tw-gradient-stops))] from-[#E6E0D3]/40 via-transparent to-transparent -z-10" />
 
       {/* Top Brand Banner */}
       <header className="max-w-xl mx-auto w-full text-center pt-4 sm:pt-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DED6C1] border border-[#CFC6B1] text-[#302C25] text-xs font-bold mb-2 shadow-2xs backdrop-blur-md">
-          <Sparkles className="w-3.5 h-3.5 text-[#302C25]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E6E0D3] text-[#1C1A17] text-xs font-bold mb-2 shadow-2xs backdrop-blur-md">
+          <Sparkles className="w-3.5 h-3.5 text-[#1C1A17]" />
           <span>Official Android Release • WorkPay v1.0.0</span>
         </div>
       </header>
 
       {/* Main Download Card with Warm Sand Theme */}
       <main className="max-w-xl mx-auto w-full space-y-6 my-auto py-4">
-        <div className="bg-[#DED6C1] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center border border-[#CFC6B1] text-[#302C25]">
+        <div className="bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-center border border-[#E6E0D3] text-[#1C1A17]">
           {/* App Icon */}
-          <div className="relative mx-auto w-24 h-24 rounded-3xl bg-[#302C25] p-0.5 shadow-xl shadow-[#302C25]/20 ring-4 ring-[#CFC6B1]/50">
-            <div className="w-full h-full rounded-[22px] bg-[#302C25] flex items-center justify-center text-[#EBE2CC]">
+          <div className="relative mx-auto w-24 h-24 rounded-3xl bg-[#1C1A17] p-0.5 shadow-xl shadow-[#1C1A17]/20 ring-4 ring-[#E6E0D3]/50">
+            <div className="w-full h-full rounded-[22px] bg-[#1C1A17] flex items-center justify-center text-[#F5F2EB]">
               <Smartphone className="w-12 h-12" />
             </div>
             <div className="absolute -bottom-2 -right-2 bg-emerald-600 text-white p-1.5 rounded-full shadow-md">
@@ -75,23 +75,23 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
 
           {/* App Title & Tagline */}
           <div className="space-y-1.5">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#302C25] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1C1A17] tracking-tight">
               WorkPay for Android
             </h1>
-            <p className="text-xs sm:text-sm text-[#635B4E] max-w-sm mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#6B6457] max-w-sm mx-auto leading-relaxed">
               Shift tracking, automatic 2-decimal overtime & instant UPI wage settlements for your workforce.
             </p>
           </div>
 
           {/* Specs Badges with Warm Palette */}
-          <div className="flex items-center justify-center gap-2 flex-wrap text-[11px] font-semibold text-[#302C25]">
-            <span className="px-2.5 py-1 bg-[#EBE2CC] rounded-lg border border-[#CFC6B1] shadow-2xs">
+          <div className="flex items-center justify-center gap-2 flex-wrap text-[11px] font-semibold text-[#1C1A17]">
+            <span className="px-2.5 py-1 bg-[#F5F2EB] rounded-lg border border-[#E6E0D3] shadow-2xs">
               Version 1.0.0
             </span>
-            <span className="px-2.5 py-1 bg-[#EBE2CC] rounded-lg border border-[#CFC6B1] shadow-2xs">
+            <span className="px-2.5 py-1 bg-[#F5F2EB] rounded-lg border border-[#E6E0D3] shadow-2xs">
               Size: ~12 MB
             </span>
-            <span className="px-2.5 py-1 bg-[#EBE2CC] rounded-lg border border-[#CFC6B1] shadow-2xs">
+            <span className="px-2.5 py-1 bg-[#F5F2EB] rounded-lg border border-[#E6E0D3] shadow-2xs">
               Android 8.0+
             </span>
             <span className="px-2.5 py-1 bg-emerald-100 text-emerald-950 rounded-lg border border-emerald-300 flex items-center gap-1 font-bold">
@@ -105,9 +105,9 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
             <button
               onClick={handleDownload}
               disabled={downloading}
-              className="w-full py-4 px-6 bg-[#302C25] hover:bg-[#1B1915] text-[#FAF6EE] rounded-2xl font-bold text-base shadow-xl shadow-[#302C25]/25 active:scale-98 transition-all flex items-center justify-center gap-3 cursor-pointer group border border-[#1B1915]"
+              className="w-full py-4 px-6 bg-[#1C1A17] hover:bg-[#0D0C0A] text-[#FBF8F1] rounded-2xl font-bold text-base shadow-xl shadow-[#1C1A17]/25 active:scale-98 transition-all flex items-center justify-center gap-3 cursor-pointer group border border-[#0D0C0A]"
             >
-              <Download className={`w-5 h-5 text-[#EBE2CC] transition-transform ${downloading ? 'animate-bounce' : 'group-hover:translate-y-0.5'}`} />
+              <Download className={`w-5 h-5 text-[#F5F2EB] transition-transform ${downloading ? 'animate-bounce' : 'group-hover:translate-y-0.5'}`} />
               <span>{downloading ? 'Starting Download...' : 'Download Android App (.apk)'}</span>
             </button>
 
@@ -118,23 +118,23 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
               </div>
             )}
 
-            <p className="text-[11px] text-[#635B4E]">
+            <p className="text-[11px] text-[#6B6457]">
               Direct download • No Google Play account required
             </p>
 
             {/* Quick Link to Web App */}
-            <div className="pt-3 border-t border-[#CFC6B1] flex items-center justify-between gap-2 text-left">
+            <div className="pt-3 border-t border-[#E6E0D3] flex items-center justify-between gap-2 text-left">
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#302C25]">Using PC or iPhone?</p>
-                <p className="text-[11px] text-[#635B4E] truncate">Manage shifts & payouts in browser</p>
+                <p className="text-xs font-bold text-[#1C1A17]">Using PC or iPhone?</p>
+                <p className="text-[11px] text-[#6B6457] truncate">Manage shifts & payouts in browser</p>
               </div>
               <button
                 type="button"
                 onClick={handleOpenWebApp}
-                className="px-3.5 py-1.5 bg-[#EBE2CC] hover:bg-[#CFC6B1] text-[#302C25] border border-[#CFC6B1] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95 cursor-pointer shadow-2xs"
+                className="px-3.5 py-1.5 bg-[#F5F2EB] hover:bg-[#E6E0D3] text-[#1C1A17] border border-[#E6E0D3] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95 cursor-pointer shadow-2xs"
               >
                 <span>Open Web App</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#302C25]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#1C1A17]" />
               </button>
             </div>
           </div>
@@ -142,56 +142,56 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
 
         {/* Feature Highlights Grid */}
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-4 rounded-2xl bg-[#DED6C1] border border-[#CFC6B1] space-y-1.5 text-left shadow-2xs text-[#302C25]">
-            <div className="w-8 h-8 rounded-xl bg-[#EBE2CC] text-[#302C25] flex items-center justify-center border border-[#CFC6B1]">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E0D3] space-y-1.5 text-left shadow-2xs text-[#1C1A17]">
+            <div className="w-8 h-8 rounded-xl bg-[#F5F2EB] text-[#1C1A17] flex items-center justify-center border border-[#E6E0D3]">
               <Zap className="w-4 h-4 text-amber-700" />
             </div>
-            <h3 className="text-xs font-bold text-[#302C25]">Instant & Offline</h3>
-            <p className="text-[11px] text-[#635B4E] leading-normal">
+            <h3 className="text-xs font-bold text-[#1C1A17]">Instant & Offline</h3>
+            <p className="text-[11px] text-[#6B6457] leading-normal">
               Works 100% offline with instant local storage and automatic cloud sync.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#DED6C1] border border-[#CFC6B1] space-y-1.5 text-left shadow-2xs text-[#302C25]">
-            <div className="w-8 h-8 rounded-xl bg-[#EBE2CC] text-[#302C25] flex items-center justify-center border border-[#CFC6B1]">
-              <Clock className="w-4 h-4 text-[#302C25]" />
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E0D3] space-y-1.5 text-left shadow-2xs text-[#1C1A17]">
+            <div className="w-8 h-8 rounded-xl bg-[#F5F2EB] text-[#1C1A17] flex items-center justify-center border border-[#E6E0D3]">
+              <Clock className="w-4 h-4 text-[#1C1A17]" />
             </div>
-            <h3 className="text-xs font-bold text-[#302C25]">Shift & Overtime</h3>
-            <p className="text-[11px] text-[#635B4E] leading-normal">
+            <h3 className="text-xs font-bold text-[#1C1A17]">Shift & Overtime</h3>
+            <p className="text-[11px] text-[#6B6457] leading-normal">
               Flexible shift rates with 2-decimal overtime calculation (Shift Rate ÷ 8).
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#DED6C1] border border-[#CFC6B1] space-y-1.5 text-left shadow-2xs text-[#302C25]">
-            <div className="w-8 h-8 rounded-xl bg-[#EBE2CC] text-[#302C25] flex items-center justify-center border border-[#CFC6B1]">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E0D3] space-y-1.5 text-left shadow-2xs text-[#1C1A17]">
+            <div className="w-8 h-8 rounded-xl bg-[#F5F2EB] text-[#1C1A17] flex items-center justify-center border border-[#E6E0D3]">
               <FileCheck className="w-4 h-4 text-emerald-800" />
             </div>
-            <h3 className="text-xs font-bold text-[#302C25]">Direct UPI Pay</h3>
-            <p className="text-[11px] text-[#635B4E] leading-normal">
+            <h3 className="text-xs font-bold text-[#1C1A17]">Direct UPI Pay</h3>
+            <p className="text-[11px] text-[#6B6457] leading-normal">
               1-click launchers for Google Pay, PhonePe, and Paytm with PDF receipts.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#DED6C1] border border-[#CFC6B1] space-y-1.5 text-left shadow-2xs text-[#302C25]">
-            <div className="w-8 h-8 rounded-xl bg-[#EBE2CC] text-[#302C25] flex items-center justify-center border border-[#CFC6B1]">
+          <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#E6E0D3] space-y-1.5 text-left shadow-2xs text-[#1C1A17]">
+            <div className="w-8 h-8 rounded-xl bg-[#F5F2EB] text-[#1C1A17] flex items-center justify-center border border-[#E6E0D3]">
               <HandCoins className="w-4 h-4 text-amber-800" />
             </div>
-            <h3 className="text-xs font-bold text-[#302C25]">Lending / Khata</h3>
-            <p className="text-[11px] text-[#635B4E] leading-normal">
+            <h3 className="text-xs font-bold text-[#1C1A17]">Lending / Khata</h3>
+            <p className="text-[11px] text-[#6B6457] leading-normal">
               Lend money instantly and automatically deduct from worker shift payouts.
             </p>
           </div>
         </div>
 
         {/* 3-Step Installation Guide */}
-        <div className="bg-[#DED6C1] border border-[#CFC6B1] rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xs text-[#302C25]">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#635B4E] text-left">
+        <div className="bg-[#FFFFFF] border border-[#E6E0D3] rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xs text-[#1C1A17]">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B6457] text-left">
             How to Install on Android
           </h3>
 
           <div className="space-y-3 text-left">
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-sand-900 text-[#EBE2CC] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-full bg-sand-900 text-[#F5F2EB] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                 1
               </div>
               <div className="space-y-0.5">
@@ -203,7 +203,7 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-sand-900 text-[#EBE2CC] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-full bg-sand-900 text-[#F5F2EB] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                 2
               </div>
               <div className="space-y-0.5">
@@ -215,7 +215,7 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-sand-900 text-[#EBE2CC] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-full bg-sand-900 text-[#F5F2EB] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                 3
               </div>
               <div className="space-y-0.5">
@@ -249,7 +249,7 @@ export const DownloadAppPage: React.FC<DownloadAppPageProps> = ({ onGoToWebApp }
               className="w-full sm:w-auto px-6 py-3 bg-sand-900 hover:bg-sand-950 text-[#FDFBF7] font-extrabold text-xs sm:text-sm rounded-xl shadow-lg transition-transform active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer border border-sand-800"
             >
               <span>Launch Web Portal & Login</span>
-              <ArrowRight className="w-4 h-4 text-[#EBE2CC]" />
+              <ArrowRight className="w-4 h-4 text-[#F5F2EB]" />
             </button>
           </div>
         </div>

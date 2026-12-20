@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
+import android.os.PowerManager;
 import android.provider.Settings;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -102,6 +103,63 @@ public class NativeAlarmPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Reports the two things that most often make alarms skip days on real phones. */
+    @PluginMethod
+    public void checkAlarmReliability(PluginCall call) {
+        Context ctx = getContext();
+        boolean canExact = true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+            canExact = am != null && am.canScheduleExactAlarms();
+        }
+        boolean ignoringBattery = true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
+            ignoringBattery = pm != null && pm.isIgnoringBatteryOptimizations(ctx.getPackageName());
+        }
+        JSObject res = new JSObject();
+        res.put("canScheduleExactAlarms", canExact);
+        res.put("ignoringBatteryOptimizations", ignoringBattery);
+        res.put("manufacturer", Build.MANUFACTURER);
+        call.resolve(res);
+    }
+
+    @PluginMethod
+    public void requestExactAlarmPermission(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            try {
+                Intent intent = new Intent(
+                    Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    Uri.parse("package:" + getContext().getPackageName())
+                );
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(intent);
+            } catch (Exception ignored) {}
+        }
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void requestIgnoreBatteryOptimizations(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            try {
+                Intent intent = new Intent(
+                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    Uri.parse("package:" + getContext().getPackageName())
+                );
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(intent);
+            } catch (Exception e) {
+                try {
+                    Intent fallback = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                    fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    getContext().startActivity(fallback);
+                } catch (Exception ignored) {}
+            }
+        }
+        call.resolve();
+    }
+
     @PluginMethod
     public void scheduleAlarm(PluginCall call) {
         String id = call.getString("id");
@@ -175,6 +233,7 @@ public class NativeAlarmPlugin extends Plugin {
             intent.putExtra("employeeName", employeeName);
             intent.putExtra("overtimeHours", overtimeHours);
             intent.putExtra("repeatsDaily", repeatsDaily);
+            intent.putExtra("triggerTimeMs", triggerTimeMs);
 
             int requestCode = Math.abs(id.hashCode() % 100000) + 1000;
             PendingIntent operationIntent = PendingIntent.getBroadcast(

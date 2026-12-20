@@ -139,27 +139,27 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl bg-[#DED6C1] rounded-3xl shadow-2xl border border-[#CFC6B1] p-4 sm:p-6 animate-in fade-in zoom-in-95 max-h-[92vh] flex flex-col text-[#302C25]"
+        className="relative w-full max-w-xl bg-[#FFFFFF] rounded-3xl shadow-2xl border border-[#E6E0D3] p-4 sm:p-6 animate-in fade-in zoom-in-95 max-h-[92vh] flex flex-col text-[#1C1A17]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-[#CFC6B1]">
+        <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-[#E6E0D3]">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#EBE2CC] text-[#302C25] flex items-center justify-center border border-[#CFC6B1] shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#F5F2EB] text-[#1C1A17] flex items-center justify-center border border-[#E6E0D3] shadow-xs">
               <HandCoins className="w-5 h-5 text-amber-700" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-[#302C25] flex items-center gap-1.5">
+              <h3 className="text-base font-bold text-[#1C1A17] flex items-center gap-1.5">
                 <span>Worker Lending & Advances</span>
-                <span className="text-[10px] bg-[#EBE2CC] text-[#302C25] font-bold px-2 py-0.5 rounded-full border border-[#CFC6B1]">
+                <span className="text-[10px] bg-[#F5F2EB] text-[#1C1A17] font-bold px-2 py-0.5 rounded-full border border-[#E6E0D3]">
                   Khata
                 </span>
               </h3>
-              <p className="text-xs text-[#635B4E]">Lend money now & auto-reduce from upcoming salary</p>
+              <p className="text-xs text-[#6B6457]">Lend money now & auto-reduce from upcoming salary</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-[#635B4E] hover:text-[#302C25] hover:bg-[#EBE2CC] transition-colors"
+            className="p-2 rounded-full text-[#6B6457] hover:text-[#1C1A17] hover:bg-[#F5F2EB] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -174,16 +174,16 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
         )}
 
         {/* Employee Selector Bar */}
-        <div className="mt-3 p-3 bg-[#EBE2CC] rounded-2xl border border-[#CFC6B1]">
+        <div className="mt-3 p-3 bg-[#F5F2EB] rounded-2xl border border-[#E6E0D3]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex-1">
-              <label className="block text-[11px] font-bold text-[#635B4E] uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-[#6B6457] uppercase tracking-wider mb-1">
                 Select Worker
               </label>
               <select
                 value={selectedEmpId}
                 onChange={(e) => setSelectedEmpId(e.target.value)}
-                className="w-full px-3 py-2 bg-[#DED6C1] border border-[#CFC6B1] rounded-xl text-xs font-bold text-[#302C25] focus:ring-2 focus:ring-[#B7B09E]"
+                className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#E6E0D3] rounded-xl text-xs font-bold text-[#1C1A17] focus:ring-2 focus:ring-[#D4BF8F]"
               >
                 {employees.map((emp) => (
                   <option key={emp.id} value={emp.id}>
@@ -194,9 +194,9 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
             </div>
 
             {/* Current Balance Display */}
-            <div className="bg-[#DED6C1] px-3.5 py-2 rounded-xl border border-[#CFC6B1] shadow-2xs flex sm:flex-col justify-between items-center sm:items-end">
-              <span className="text-[10px] uppercase font-bold text-[#736B5C]">Total Outstanding</span>
-              <span className={`text-base font-black ${currentBalance > 0 ? 'text-amber-800' : 'text-[#302C25]'}`}>
+            <div className="bg-[#FFFFFF] px-3.5 py-2 rounded-xl border border-[#E6E0D3] shadow-2xs flex sm:flex-col justify-between items-center sm:items-end">
+              <span className="text-[10px] uppercase font-bold text-[#8A8273]">Total Outstanding</span>
+              <span className={`text-base font-black ${currentBalance > 0 ? 'text-amber-800' : 'text-[#1C1A17]'}`}>
                 {formatINR(currentBalance)}
               </span>
             </div>
@@ -251,7 +251,7 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="e.g. 500, 1000, 2000"
-                    className="w-full pl-8 pr-4 py-2.5 bg-[#FAF6EE] border border-sand-300 rounded-xl text-base font-black text-sand-950 focus:bg-[#FAF6EE] focus:ring-2 focus:ring-sand-400 focus:border-sand-500"
+                    className="w-full pl-8 pr-4 py-2.5 bg-[#FBF8F1] border border-sand-300 rounded-xl text-base font-black text-sand-950 focus:bg-[#FBF8F1] focus:ring-2 focus:ring-sand-400 focus:border-sand-500"
                     required
                   />
                 </div>
@@ -265,8 +265,8 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                       onClick={() => setAmount(quickAmt.toString())}
                       className={`px-2.5 py-1 text-[11px] font-bold rounded-lg border transition-all ${
                         amount === quickAmt.toString()
-                          ? 'bg-sand-900 text-[#FAF6EE] border-sand-950 shadow-2xs'
-                          : 'bg-[#F5EFE3] hover:bg-sand-200 text-sand-800 border-sand-300'
+                          ? 'bg-sand-900 text-[#FBF8F1] border-sand-950 shadow-2xs'
+                          : 'bg-[#FAF8F3] hover:bg-sand-200 text-sand-800 border-sand-300'
                       }`}
                     >
                       +₹{quickAmt}
@@ -286,7 +286,7 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                     type="date"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#FAF6EE] border border-sand-300 rounded-xl text-xs font-semibold text-sand-950"
+                    className="w-full px-3 py-2 bg-[#FBF8F1] border border-sand-300 rounded-xl text-xs font-semibold text-sand-950"
                     required
                   />
                 </div>
@@ -295,13 +295,13 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                   <label className="block text-xs font-bold text-sand-800 mb-1">
                     Disbursement Method
                   </label>
-                  <div className="grid grid-cols-2 gap-1 bg-[#F5EFE3] p-1 rounded-xl border border-sand-300">
+                  <div className="grid grid-cols-2 gap-1 bg-[#FAF8F3] p-1 rounded-xl border border-sand-300">
                     <button
                       type="button"
                       onClick={() => setPaymentMethod('cash')}
                       className={`py-1.5 text-xs font-bold rounded-lg transition-all ${
                         paymentMethod === 'cash'
-                          ? 'bg-sand-900 text-[#FAF6EE] shadow-xs'
+                          ? 'bg-sand-900 text-[#FBF8F1] shadow-xs'
                           : 'text-sand-600 hover:text-sand-950'
                       }`}
                     >
@@ -312,7 +312,7 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                       onClick={() => setPaymentMethod('upi')}
                       className={`py-1.5 text-xs font-bold rounded-lg transition-all ${
                         paymentMethod === 'upi'
-                          ? 'bg-sand-900 text-[#FAF6EE] shadow-xs'
+                          ? 'bg-sand-900 text-[#FBF8F1] shadow-xs'
                           : 'text-sand-600 hover:text-sand-950'
                       }`}
                     >
@@ -324,28 +324,28 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
 
               {/* If UPI chosen: instant payment buttons */}
               {paymentMethod === 'upi' && upiLink && (
-                <div className="p-3 bg-[#F5EFE3] border border-sand-300 rounded-2xl space-y-2 animate-in fade-in">
+                <div className="p-3 bg-[#FAF8F3] border border-sand-300 rounded-2xl space-y-2 animate-in fade-in">
                   <p className="text-[11px] font-bold text-sand-900">
                     Pay {formatINR(parseFloat(amount) || 0)} directly via UPI:
                   </p>
                   <div className="grid grid-cols-3 gap-1.5">
                     <a
                       href={upiLink.links.gpay}
-                      className="py-1.5 px-2 bg-[#FAF6EE] border border-sand-300 rounded-xl flex items-center justify-center gap-1 text-[11px] font-bold text-sand-900 hover:bg-sand-200 shadow-2xs"
+                      className="py-1.5 px-2 bg-[#FBF8F1] border border-sand-300 rounded-xl flex items-center justify-center gap-1 text-[11px] font-bold text-sand-900 hover:bg-sand-200 shadow-2xs"
                     >
                       <GooglePayLogo className="w-5 h-5" />
                       <span>GPay</span>
                     </a>
                     <a
                       href={upiLink.links.phonepe}
-                      className="py-1.5 px-2 bg-[#FAF6EE] border border-sand-300 rounded-xl flex items-center justify-center gap-1 text-[11px] font-bold text-sand-900 hover:bg-sand-200 shadow-2xs"
+                      className="py-1.5 px-2 bg-[#FBF8F1] border border-sand-300 rounded-xl flex items-center justify-center gap-1 text-[11px] font-bold text-sand-900 hover:bg-sand-200 shadow-2xs"
                     >
                       <PhonePeLogo className="w-5 h-5" />
                       <span>PhonePe</span>
                     </a>
                     <a
                       href={upiLink.links.paytm}
-                      className="py-1.5 px-2 bg-[#FAF6EE] border border-sand-300 rounded-xl flex items-center justify-center gap-1 text-[11px] font-bold text-sand-900 hover:bg-sand-200 shadow-2xs"
+                      className="py-1.5 px-2 bg-[#FBF8F1] border border-sand-300 rounded-xl flex items-center justify-center gap-1 text-[11px] font-bold text-sand-900 hover:bg-sand-200 shadow-2xs"
                     >
                       <PaytmLogo className="w-5 h-5" />
                       <span>Paytm</span>
@@ -365,7 +365,7 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                   placeholder="e.g. Festival advance, emergency medical, personal loan"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#FAF6EE] border border-sand-300 rounded-xl text-xs text-sand-950"
+                  className="w-full px-3 py-2 bg-[#FBF8F1] border border-sand-300 rounded-xl text-xs text-sand-950"
                 />
               </div>
 
@@ -381,7 +381,7 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 bg-sand-900 hover:bg-sand-800 text-[#FAF6EE] rounded-xl text-sm font-bold shadow-md shadow-sand-900/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2 border border-sand-950"
+                className="w-full py-3 bg-sand-900 hover:bg-sand-800 text-[#FBF8F1] rounded-xl text-sm font-bold shadow-md shadow-sand-900/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2 border border-sand-950"
               >
                 <HandCoins className="w-4 h-4 text-amber-500" />
                 <span>Record Loan of {formatINR(parseFloat(amount) || 0)}</span>
@@ -392,7 +392,7 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
             <div className="space-y-3">
               {/* Direct Cash Repayment Trigger */}
               {!isRepayMode ? (
-                <div className="flex items-center justify-between p-3 bg-[#F5EFE3] border border-sand-300 rounded-2xl">
+                <div className="flex items-center justify-between p-3 bg-[#FAF8F3] border border-sand-300 rounded-2xl">
                   <div>
                     <span className="text-xs font-bold text-sand-900 block">Worker Returned Cash?</span>
                     <span className="text-[11px] text-sand-600">Record direct repayment outside salary</span>
@@ -400,13 +400,13 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsRepayMode(true)}
-                    className="px-3 py-1.5 bg-sand-900 hover:bg-sand-800 text-[#FAF6EE] text-xs font-bold rounded-xl shadow-xs transition-colors border border-sand-950"
+                    className="px-3 py-1.5 bg-sand-900 hover:bg-sand-800 text-[#FBF8F1] text-xs font-bold rounded-xl shadow-xs transition-colors border border-sand-950"
                   >
                     + Record Cash Repayment
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleRepaySubmit} className="p-3 bg-[#F5EFE3] border border-sand-300 rounded-2xl space-y-2 animate-in fade-in">
+                <form onSubmit={handleRepaySubmit} className="p-3 bg-[#FAF8F3] border border-sand-300 rounded-2xl space-y-2 animate-in fade-in">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-sand-950">Record Direct Cash Repayment</span>
                     <button
@@ -426,7 +426,7 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                       value={repayAmount}
                       onChange={(e) => setRepayAmount(e.target.value)}
                       placeholder="Repayment amount (₹)"
-                      className="w-full px-3 py-1.5 bg-[#FAF6EE] border border-sand-300 rounded-xl text-xs font-bold text-sand-950"
+                      className="w-full px-3 py-1.5 bg-[#FBF8F1] border border-sand-300 rounded-xl text-xs font-bold text-sand-950"
                       required
                     />
                     <input
@@ -434,13 +434,13 @@ export const LendMoneyModal: React.FC<LendMoneyModalProps> = ({
                       value={repayNotes}
                       onChange={(e) => setRepayNotes(e.target.value)}
                       placeholder="Note (e.g. Returned ₹500 in cash)"
-                      className="w-full px-3 py-1.5 bg-[#FAF6EE] border border-sand-300 rounded-xl text-xs text-sand-950"
+                      className="w-full px-3 py-1.5 bg-[#FBF8F1] border border-sand-300 rounded-xl text-xs text-sand-950"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-1.5 bg-sand-900 hover:bg-sand-800 text-[#FAF6EE] rounded-xl text-xs font-bold border border-sand-950"
+                    className="w-full py-1.5 bg-sand-900 hover:bg-sand-800 text-[#FBF8F1] rounded-xl text-xs font-bold border border-sand-950"
                   >
                     Save Cash Repayment
                   </button>

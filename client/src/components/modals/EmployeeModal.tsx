@@ -34,7 +34,15 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
   const numericShiftRate = typeof shiftRate === 'string' ? parseFloat(shiftRate) || 0 : shiftRate;
   const overtimeHourlyRate = Math.round((numericShiftRate / 8) * 100) / 100;
 
+  // Reset the form only when the modal opens or the employee being edited changes.
+  // Background syncs (every 15s, on focus, on Firestore snapshots) rebuild the
+  // `departments` array; depending on it here used to wipe what the user was typing.
+  const departmentsRef = React.useRef(departments);
+  departmentsRef.current = departments;
+
   useEffect(() => {
+    if (!isOpen) return;
+    setErrorMsg(null);
     if (employeeToEdit) {
       setFullName(employeeToEdit.fullName);
       setPhone(employeeToEdit.phone);
@@ -49,12 +57,19 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
       setPhone('');
       setUpiId('');
       setShiftRate(800);
-      setDepartment(departments[0]?.name || 'Warehouse & Logistics');
+      setDepartment(departmentsRef.current[0]?.name || 'Warehouse & Logistics');
       setDesignation('Shift Worker');
       setEmail('');
       setStatus('active');
     }
-  }, [employeeToEdit, departments, isOpen]);
+  }, [employeeToEdit?.id, isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // If departments arrive after the modal opened, fill the default without touching other fields.
+  useEffect(() => {
+    if (isOpen && !employeeToEdit && departments.length > 0 && !departments.some((d) => d.name === department)) {
+      setDepartment(departments[0].name);
+    }
+  }, [departments, isOpen, employeeToEdit, department]);
 
   if (!isOpen) return null;
 
@@ -131,25 +146,25 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg bg-[#DED6C1] rounded-3xl shadow-2xl border border-[#CFC6B1] p-4 sm:p-6 animate-in fade-in zoom-in-95 max-h-[92vh] overflow-y-auto text-[#302C25]"
+        className="relative w-full max-w-lg bg-[#FFFFFF] rounded-3xl shadow-2xl border border-[#E6E0D3] p-4 sm:p-6 animate-in fade-in zoom-in-95 max-h-[92vh] overflow-y-auto text-[#1C1A17]"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full bg-[#EBE2CC] hover:bg-[#CFC6B1] text-[#302C25] border border-[#CFC6B1] transition-colors z-10"
+          className="absolute top-4 right-4 p-2 rounded-full bg-[#F5F2EB] hover:bg-[#E6E0D3] text-[#1C1A17] border border-[#E6E0D3] transition-colors z-10"
           aria-label="Close modal"
         >
           <X className="w-4 h-4" />
         </button>
 
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-[#EBE2CC] text-[#302C25] border border-[#CFC6B1] flex items-center justify-center">
-            <UserPlus className="w-5 h-5 text-[#302C25]" />
+          <div className="w-10 h-10 rounded-xl bg-[#F5F2EB] text-[#1C1A17] border border-[#E6E0D3] flex items-center justify-center">
+            <UserPlus className="w-5 h-5 text-[#1C1A17]" />
           </div>
           <div>
-            <h3 className="text-base font-black text-[#302C25]">
+            <h3 className="text-base font-black text-[#1C1A17]">
               {employeeToEdit ? 'Edit Employee Details' : 'Add Employee & Shift Rate'}
             </h3>
-            <p className="text-xs text-[#635B4E]">
+            <p className="text-xs text-[#6B6457]">
               Set name, phone, UPI ID, and 8-hour shift rate with automatic hourly overtime
             </p>
           </div>
@@ -165,7 +180,7 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Employee Name */}
           <div>
-            <label className="block text-xs font-semibold text-[#302C25] mb-1">
+            <label className="block text-xs font-semibold text-[#1C1A17] mb-1">
               Employee Full Name <span className="text-rose-500">*</span>
             </label>
             <input
@@ -173,7 +188,7 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
               placeholder="e.g. Rajesh Kumar"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#EBE2CC] border border-[#CFC6B1] rounded-xl text-xs font-semibold text-[#302C25] focus:ring-2 focus:ring-[#B7B09E] focus:border-[#B7B09E]"
+              className="w-full px-3.5 py-2.5 bg-[#F5F2EB] border border-[#E6E0D3] rounded-xl text-xs font-semibold text-[#1C1A17] focus:ring-2 focus:ring-[#D4BF8F] focus:border-[#D4BF8F]"
               required
             />
           </div>
@@ -181,7 +196,7 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
           {/* Phone Number & UPI ID */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-[#302C25] mb-1">
+              <label className="block text-xs font-bold text-[#1C1A17] mb-1">
                 Phone Number <span className="text-rose-500">*</span>
               </label>
               <input
@@ -189,42 +204,42 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
                 placeholder="e.g. 9876543210"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#EBE2CC] border border-[#CFC6B1] rounded-xl text-xs font-semibold text-[#302C25] focus:ring-2 focus:ring-[#B7B09E] focus:border-[#B7B09E]"
+                className="w-full px-3.5 py-2.5 bg-[#F5F2EB] border border-[#E6E0D3] rounded-xl text-xs font-semibold text-[#1C1A17] focus:ring-2 focus:ring-[#D4BF8F] focus:border-[#D4BF8F]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#302C25] mb-1">
+              <label className="block text-xs font-bold text-[#1C1A17] mb-1">
                 UPI ID (Optional, for instant UPI payments)
               </label>
               <div className="relative">
-                <Smartphone className="w-4 h-4 text-[#736B5C] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Smartphone className="w-4 h-4 text-[#8A8273] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="e.g. 9876543210@paytm"
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
-                  className="w-full pl-9 pr-3.5 py-2.5 bg-[#EBE2CC] border border-[#CFC6B1] rounded-xl text-xs font-mono font-semibold text-[#302C25] focus:ring-2 focus:ring-[#B7B09E] focus:border-[#B7B09E]"
+                  className="w-full pl-9 pr-3.5 py-2.5 bg-[#F5F2EB] border border-[#E6E0D3] rounded-xl text-xs font-mono font-semibold text-[#1C1A17] focus:ring-2 focus:ring-[#D4BF8F] focus:border-[#D4BF8F]"
                 />
               </div>
             </div>
           </div>
 
           {/* Shift Rate (8 Hours) and Overtime Calculation Banner */}
-          <div className="bg-[#EBE2CC] p-4 rounded-2xl border border-[#CFC6B1] space-y-3">
+          <div className="bg-[#F5F2EB] p-4 rounded-2xl border border-[#E6E0D3] space-y-3">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold text-[#302C25] uppercase tracking-wider flex items-center gap-1.5">
-                <Banknote className="w-4 h-4 text-[#302C25]" />
+              <label className="block text-xs font-bold text-[#1C1A17] uppercase tracking-wider flex items-center gap-1.5">
+                <Banknote className="w-4 h-4 text-[#1C1A17]" />
                 <span>8-Hour Shift Rate (₹ INR)</span>
               </label>
-              <span className="text-[11px] font-bold text-[#302C25] bg-[#DED6C1] px-2 py-0.5 rounded-md border border-[#CFC6B1]">
+              <span className="text-[11px] font-bold text-[#1C1A17] bg-[#FFFFFF] px-2 py-0.5 rounded-md border border-[#E6E0D3]">
                 Standard Shift: 8 hrs
               </span>
             </div>
 
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[#736B5C] text-sm">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[#8A8273] text-sm">
                 ₹
               </span>
               <input
@@ -240,17 +255,17 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
                     setShiftRate(Math.round(num * 100) / 100);
                   }
                 }}
-                className="w-full pl-8 pr-4 py-2.5 bg-[#DED6C1] border border-[#CFC6B1] rounded-xl text-sm font-black text-[#302C25] focus:ring-2 focus:ring-[#B7B09E] focus:border-[#B7B09E] shadow-2xs"
+                className="w-full pl-8 pr-4 py-2.5 bg-[#FFFFFF] border border-[#E6E0D3] rounded-xl text-sm font-black text-[#1C1A17] focus:ring-2 focus:ring-[#D4BF8F] focus:border-[#D4BF8F] shadow-2xs"
                 required
               />
             </div>
 
             {/* Live Calculation Display */}
-            <div className="bg-[#DED6C1] p-3 rounded-xl border border-[#CFC6B1] flex items-center justify-between text-xs">
-              <span className="text-[#635B4E]">
-                Overtime Rate <span className="text-[#736B5C]">(Shift Rate ÷ 8):</span>
+            <div className="bg-[#FFFFFF] p-3 rounded-xl border border-[#E6E0D3] flex items-center justify-between text-xs">
+              <span className="text-[#6B6457]">
+                Overtime Rate <span className="text-[#8A8273]">(Shift Rate ÷ 8):</span>
               </span>
-              <span className="font-black text-emerald-900 bg-[#EBE2CC] px-2.5 py-1 rounded-lg border border-[#CFC6B1]">
+              <span className="font-black text-emerald-900 bg-[#F5F2EB] px-2.5 py-1 rounded-lg border border-[#E6E0D3]">
                 {formatINR(overtimeHourlyRate)} / hour
               </span>
             </div>
@@ -259,13 +274,13 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
           {/* Optional Role & Department */}
           <div className="grid grid-cols-2 gap-3 pt-1">
             <div>
-              <label className="block text-[11px] font-bold text-[#635B4E] mb-1">
+              <label className="block text-[11px] font-bold text-[#6B6457] mb-1">
                 Department
               </label>
               <select
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
-                className="w-full px-3 py-2 bg-[#EBE2CC] border border-[#CFC6B1] rounded-xl text-xs font-semibold text-[#302C25]"
+                className="w-full px-3 py-2 bg-[#F5F2EB] border border-[#E6E0D3] rounded-xl text-xs font-semibold text-[#1C1A17]"
               >
                 {departments.map((d) => (
                   <option key={d.id} value={d.name}>
@@ -276,35 +291,35 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-[#635B4E] mb-1">
+              <label className="block text-[11px] font-bold text-[#6B6457] mb-1">
                 Designation / Note
               </label>
               <input
                 type="text"
                 value={designation}
                 onChange={(e) => setDesignation(e.target.value)}
-                className="w-full px-3 py-2 bg-[#EBE2CC] border border-[#CFC6B1] rounded-xl text-xs font-semibold text-[#302C25]"
+                className="w-full px-3 py-2 bg-[#F5F2EB] border border-[#E6E0D3] rounded-xl text-xs font-semibold text-[#1C1A17]"
                 placeholder="e.g. Worker"
               />
             </div>
           </div>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#CFC6B1]">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E6E0D3]">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-[#635B4E] hover:bg-[#CFC6B1] transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-bold text-[#6B6457] hover:bg-[#E6E0D3] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#302C25] hover:bg-[#1B1915] text-[#FAF6EE] border border-[#1B1915] shadow-md shadow-[#302C25]/20 transition-all flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#1C1A17] hover:bg-[#0D0C0A] text-[#FBF8F1] border border-[#0D0C0A] shadow-md shadow-[#1C1A17]/20 transition-all flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#EBE2CC]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#F5F2EB]" />
               <span>{submitting ? 'Saving...' : employeeToEdit ? 'Update Employee' : 'Add Employee'}</span>
             </button>
           </div>

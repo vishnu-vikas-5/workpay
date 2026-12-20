@@ -18,6 +18,13 @@ export interface NativeAlarmPluginInterface {
   stopAlarm(): Promise<void>;
   checkOverlayPermission(): Promise<{ canDrawOverlays: boolean }>;
   requestOverlayPermission(): Promise<void>;
+  checkAlarmReliability(): Promise<{
+    canScheduleExactAlarms: boolean;
+    ignoringBatteryOptimizations: boolean;
+    manufacturer?: string;
+  }>;
+  requestExactAlarmPermission(): Promise<void>;
+  requestIgnoreBatteryOptimizations(): Promise<void>;
   getPendingAlarm(): Promise<{
     alarm?: {
       alarmId?: string;
@@ -174,6 +181,14 @@ class AlarmService {
         if (shiftSettings.enabled) {
           this.scheduleDailyShiftNativeAlarm(shiftSettings).catch(() => {});
         }
+
+        // Re-arm every pending overtime alarm too. Android drops AlarmManager alarms when the
+        // app is updated, force-stopped, or killed by aggressive battery savers (Xiaomi, Vivo,
+        // Oppo, Samsung...), which is why alarms rang on some days and not on others.
+        const now = Date.now();
+        this.getActiveAlarms()
+          .filter((a) => a.targetEndTime > now)
+          .forEach((a) => this.scheduleNativeAlarm(a));
       }
     } catch (e) {
       console.warn('Native notification initialization notice:', e);
@@ -524,6 +539,56 @@ class AlarmService {
     } catch (e) {
       console.warn('Error scheduling native overtime alarm:', e);
     }
+  }
+
+  /**
+   * Whether Android will actually deliver alarms on time.
+   * `ok` is false when exact alarms are blocked or battery optimisation can kill the app.
+   */
+  public async checkAlarmReliability(): Promise<{
+    ok: boolean;
+    canScheduleExactAlarms: boolean;
+    ignoringBatteryOptimizations: boolean;
+  }> {
+    if (!Capacitor.isNativePlatform()) {
+      return { ok: true, canScheduleExactAlarms: true, ignoringBatteryOptimizations: true };
+    }
+    try {
+      const res = await NativeAlarm.checkAlarmReliability();
+      return {
+        ok: res.canScheduleExactAlarms && res.ignoringBatteryOptimizations,
+        canScheduleExactAlarms: res.canScheduleExactAlarms,
+        ignoringBatteryOptimizations: res.ignoringBatteryOptimizations,
+      };
+    } catch (e) {
+      // Older APK without the method: don't nag.
+      return { ok: true, canScheduleExactAlarms: true, ignoringBatteryOptimizations: true };
+    }
+  }
+
+  /** Opens whichever system screen is still needed for reliable alarms, then re-arms alarms. */
+  public async fixAlarmReliability(): Promise<void> {
+    if (!Capacitor.isNativePlatform()) return;
+    const status = await this.checkAlarmReliability();
+    try {
+      if (!status.canScheduleExactAlarms) {
+        await NativeAlarm.requestExactAlarmPermission();
+      } else if (!status.ignoringBatteryOptimizations) {
+        await NativeAlarm.requestIgnoreBatteryOptimizations();
+      }
+    } catch (e) {}
+  }
+
+  /** Re-schedule the daily alarm and all pending overtime alarms (e.g. after a permission change). */
+  public async rearmAllAlarms(): Promise<void> {
+    const settings = this.getShiftAlarmSettings();
+    if (settings.enabled) await this.scheduleDailyShiftNativeAlarm(settings);
+    const now = Date.now();
+    await Promise.all(
+      this.getActiveAlarms()
+        .filter((a) => a.targetEndTime > now)
+        .map((a) => this.scheduleNativeAlarm(a))
+    );
   }
 
   // Check if app has "Display over other apps" (Appear on top) permission on Android

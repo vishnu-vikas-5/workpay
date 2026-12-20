@@ -40,12 +40,49 @@ public class AlarmReceiver extends BroadcastReceiver {
         // 2. Handle phone reboot recovery
         if (Intent.ACTION_BOOT_COMPLETED.equals(action) ||
             "android.intent.action.QUICKBOOT_POWERON".equals(action) ||
-            "com.htc.intent.action.QUICKBOOT_POWERON".equals(action)) {
+            "com.htc.intent.action.QUICKBOOT_POWERON".equals(action) ||
+            Intent.ACTION_MY_PACKAGE_REPLACED.equals(action) ||
+            Intent.ACTION_TIME_CHANGED.equals(action) ||
+            Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             NativeAlarmPlugin.rescheduleAllOnBoot(context);
             return;
         }
 
-        // 3. Acquire temporary WakeLock to wake the phone display
+        // 3. Re-arm the next daily alarm FIRST, so a failure anywhere below (notification,
+        //    sound, activity launch) can never break the daily chain. Keep the original
+        //    time of day instead of "now + 24h", which drifted later every time the alarm
+        //    was delivered a little late.
+        String rearmId = intent.getStringExtra("alarmId");
+        if (intent.getBooleanExtra("repeatsDaily", false) && rearmId != null) {
+            try {
+                long now = System.currentTimeMillis();
+                long next = intent.getLongExtra("triggerTimeMs", 0L);
+                if (next <= 0L) next = now;
+                while (next <= now + 60_000L) {
+                    next += 24L * 60L * 60L * 1000L;
+                }
+                NativeAlarmPlugin.scheduleAlarmExact(
+                    context,
+                    rearmId,
+                    next,
+                    intent.getStringExtra("title"),
+                    intent.getStringExtra("body"),
+                    intent.getStringExtra("type"),
+                    intent.getStringExtra("employeeId"),
+                    intent.getStringExtra("employeeName"),
+                    intent.getDoubleExtra("overtimeHours", 0.0),
+                    true
+                );
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else if (rearmId != null) {
+            // One-shot alarm has fired: forget it so it is not restored after a reboot.
+            context.getSharedPreferences("workpay_native_alarms", Context.MODE_PRIVATE)
+                .edit().remove(rearmId).apply();
+        }
+
+        // 4. Acquire temporary WakeLock to wake the phone display
         PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
         try {
             if (pm != null) {
@@ -177,21 +214,5 @@ public class AlarmReceiver extends BroadcastReceiver {
         // 10. Pass alarm to NativeAlarmPlugin if webview is currently alive
         NativeAlarmPlugin.setPendingAlarm(openAppIntent);
 
-        // 11. If repeating daily alarm (5:30 PM shift end), schedule next iteration 24 hours later
-        if (repeatsDaily && alarmId != null) {
-            long nextDayMs = System.currentTimeMillis() + (24L * 60L * 60L * 1000L);
-            NativeAlarmPlugin.scheduleAlarmExact(
-                context,
-                alarmId,
-                nextDayMs,
-                title,
-                body,
-                type,
-                employeeId,
-                employeeName,
-                overtimeHours,
-                true
-            );
-        }
     }
 }

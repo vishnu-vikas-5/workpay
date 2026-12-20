@@ -21,17 +21,17 @@ export default {
           950: '#1e1b4b',
         },
         sand: {
-          50: '#EBE2CC',
-          100: '#EBE2CC',
-          200: '#EBE2CC', // #EBE2CC - Canvas Base Screen
-          300: '#DED6C1', // #DED6C1 - Main Card & Surface
-          400: '#CFC6B1', // #CFC6B1 - Inner Boxes & Dividers
-          500: '#B7B09E', // #B7B09E - Borders & Accent Accents
-          600: '#8C8472',
-          700: '#635B4E',
-          800: '#453F35',
-          900: '#302C25', // Deep Espresso for Text & Primary Buttons
-          950: '#1B1915',
+          50: '#FAF8F3',
+          100: '#F5F2EB',
+          200: '#F5F2EB', // Ivory canvas
+          300: '#FFFFFF', // Card & surface
+          400: '#E6E0D3', // Hairlines & dividers
+          500: '#D4BF8F', // Champagne accent borders / focus
+          600: '#8A8273',
+          700: '#6B6457',
+          800: '#3A3530',
+          900: '#1C1A17', // Ink for text & primary buttons
+          950: '#0D0C0A',
         },
         success: {
           50: '#f0fdf4',
@@ -56,12 +56,14 @@ export default {
         }
       },
       fontFamily: {
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
         'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
         'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05)',
         'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04)',
+        'premium': '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(28,26,23,0.04), 0 12px 32px -12px rgba(28,26,23,0.14)',
       }
     },
   },
